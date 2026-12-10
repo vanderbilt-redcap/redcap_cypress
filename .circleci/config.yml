@@ -122,7 +122,7 @@ commands:
 
             git log -1 # Include current commit in build logs
 
-            docker-compose up -d
+            docker-compose up -d --build
 
 jobs:
   run-tests:
