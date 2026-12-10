@@ -116,8 +116,11 @@ commands:
             cd /home/circleci/redcap_docker
             
             if [[ ${CIRCLE_BRANCH} == "dev" ]]; then
+              echo Checking out dev branch
               git checkout dev
             fi
+
+            git log -1 # Include current commit in build logs
 
             docker-compose up -d
 
