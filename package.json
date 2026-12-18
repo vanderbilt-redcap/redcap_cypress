@@ -2,8 +2,8 @@
   "name": "redcap_cypress",
   "description": "This repository is a template to assist you in writing **automated tests for REDCap**.",
   "dependencies": {
-    "rctf": "github:vanderbilt-redcap/rctf#44277ac",
-    "redcap_rsvc": "github:vanderbilt-redcap/redcap_rsvc#8af7420f"
+    "rctf": "github:vanderbilt-redcap/rctf#239b2f1",
+    "redcap_rsvc": "github:vanderbilt-redcap/redcap_rsvc#4ea3eef4"
   },
   "peerDependencies": {
     "cypress": "^15"
