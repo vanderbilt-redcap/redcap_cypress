@@ -110,6 +110,19 @@ commands:
 
             echo Copy examples modules in so the Module Development Examples module tests run
             cp -a $EM_FRAMEWORK_PATH/docs/example_modules/* modules/
+      - run:
+          name: Start Docker REDCap Container
+          command: |
+            cd /home/circleci/redcap_docker
+            
+            if [[ ${CIRCLE_BRANCH} == "dev" ]]; then
+              echo Checking out dev branch
+              git checkout dev
+            fi
+
+            git log -1 # Include current commit in build logs
+
+            docker-compose up -d --build
 
 jobs:
   run-tests:
@@ -118,11 +131,6 @@ jobs:
     steps:
       - checkout
       - setup-redcap
-      - run:
-          name: Start Docker REDCap Container
-          command: |
-            cd /home/circleci/redcap_docker
-            docker-compose up -d
       - run:
           name: Install composer dependencies
           command: |
@@ -196,11 +204,6 @@ jobs:
           at: /home/circleci/project/coverage
       - setup-redcap:
           dir: "/home/circleci/project/"
-      - run:
-          name: Start Docker REDCap Container
-          command: |
-            cd /home/circleci/redcap_docker
-            docker-compose up -d
       - run:
           name: Coverage Report
           command: |
